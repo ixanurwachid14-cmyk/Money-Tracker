@@ -2,6 +2,12 @@
 
 Aplikasi pesan romantis dengan autentikasi menggunakan Neon PostgreSQL Database.
 
+**Available in 2 versions:**
+- 📄 **HTML Version** (`index.html`) - Simple, ready to use
+- 🚀 **Astro Version** (`index.astro`) - Modern, optimized, component-based
+
+[See Astro Setup Guide](ASTRO-SETUP.md)
+
 ## 📋 Prerequisites
 
 - Node.js (versi 14 atau lebih baru)
