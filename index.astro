@@ -1,0 +1,543 @@
+---
+// Astro component for Flower Kiro App
+const title = "Pesan Spesial Untukmu";
+---
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{title}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen flex items-center justify-center relative">
+
+    <!-- Container for floating hearts -->
+    <div id="hearts-container"></div>
+
+    <!-- Screen 0: Login Screen -->
+    <div id="login-screen" class="z-10 flex flex-col items-center justify-center text-center p-6 w-full max-w-md transition-all duration-1000">
+        <div class="glass-panel p-10 rounded-3xl w-full">
+            <div class="lock-icon mb-4">🔐</div>
+            <h1 class="font-script text-4xl text-pink-600 mb-2">Login</h1>
+            <p class="text-gray-600 mb-6">Masukkan username dan password untuk melanjutkan</p>
+            
+            <form id="login-form" class="space-y-4">
+                <div class="text-left">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        class="input-field" 
+                        placeholder="Masukkan username" 
+                        required
+                    />
+                </div>
+                
+                <div class="text-left">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        class="input-field" 
+                        placeholder="Masukkan password" 
+                        required
+                    />
+                </div>
+
+                <div id="error-message" class="error-message">
+                    ❌ Username atau password salah!
+                </div>
+
+                <button type="submit" class="login-btn">
+                    🔓 Masuk
+                </button>
+            </form>
+
+            <div class="mt-6 text-xs text-gray-500">
+                <p>💡 Hint: Username dan password tersimpan di hatimu 💕</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 1: Welcome / Envelope Screen -->
+    <div id="welcome-screen" class="z-10 hidden flex-col items-center justify-center text-center p-6 w-full max-w-md transition-all duration-1000">
+        <div class="glass-panel p-10 rounded-3xl w-full">
+            <h1 class="font-script text-5xl text-pink-600 mb-4">Hai, Cantik...</h1>
+            <p class="text-gray-600 mb-8">Ada sebuah pesan rahasia yang menunggu untuk kamu buka.</p>
+            
+            <button id="open-letter-btn" class="pulse-btn bg-pink-500 hover:bg-pink-600 text-white font-medium py-3 px-8 rounded-full shadow-lg transition duration-300 flex items-center justify-center mx-auto space-x-2">
+                <span>💌 Buka Pesan</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Screen 2: The Letter Screen (Hidden initially) -->
+    <div id="letter-screen" class="z-10 hidden flex-col items-center justify-center p-4 w-full max-w-2xl absolute inset-0 m-auto h-fit">
+        <div class="glass-panel p-8 md:p-12 rounded-3xl w-full shadow-2xl relative">
+            
+            <!-- Floating flowers -->
+            <div class="floating-flower">🌸</div>
+            <div class="floating-flower">🌺</div>
+            <div class="floating-flower">🌼</div>
+            <div class="floating-flower">🌻</div>
+            <div class="floating-flower">🌷</div>
+            <div class="floating-flower">🌹</div>
+
+            <!-- Sparkles -->
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+
+            <!-- Mini floating hearts -->
+            <div class="mini-heart-float">💕</div>
+            <div class="mini-heart-float">💖</div>
+            <div class="mini-heart-float">💗</div>
+
+            <!-- Decorative corner elements -->
+            <div class="corner-deco top-left">✨</div>
+            <div class="corner-deco top-right">✨</div>
+            <div class="corner-deco bottom-left">🌸</div>
+            <div class="corner-deco bottom-right">🌸</div>
+
+            <h2 class="font-script text-4xl md:text-5xl text-pink-600 mb-6 text-center">Teruntuk Kamu...</h2>
+            
+            <div class="space-y-4 text-gray-700 leading-relaxed md:text-lg">
+                <p>
+                    Aku mungkin bukan pujangga yang paling pandai merangkai kata, tapi rasanya aku harus menyampaikan apa yang ada di hatiku.
+                </p>
+                <p>
+                    Sejak pertama kali melihat senyummu, duniaku tiba-tiba terasa jauh lebih berwarna. Kamu tau nggak? Kecantikanmu itu luar biasa, bukan cuma dari apa yang terlihat oleh mata, tapi dari kebaikan hatimu dan cara bicaramu yang selalu bisa membuatku tenang.
+                </p>
+                <p>
+                    Melihatmu tertawa adalah salah satu pemandangan favoritku. Kamu adalah definisi dari keindahan yang sesungguhnya—sempurna dengan segala kelebihan dan keunikan yang kamu miliki.
+                </p>
+                <p>
+                    Terima kasih ya, sudah hadir dan menjadi sosok yang begitu mempesona. Tetaplah menjadi dirimu yang cantik, ceria, dan luar biasa. Aku cuma ingin kamu tahu, kalau kamu itu sangat, sangat berarti.
+                </p>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-pink-200 text-right">
+                <p class="text-gray-500 text-sm">Tertanda,</p>
+                <p class="font-script text-3xl text-pink-500 mt-1">Seseorang yang mengagumimu ❤️</p>
+            </div>
+            
+            <div class="mt-8 flex justify-center">
+                <button id="close-letter-btn" class="text-pink-400 hover:text-pink-600 underline text-sm transition">
+                    Tutup Pesan
+                </button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+
+<style is:global>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+        overflow-x: hidden;
+    }
+
+    .font-script {
+        font-family: 'Dancing Script', cursive;
+    }
+
+    /* Floating Hearts Animation */
+    .heart {
+        position: fixed;
+        top: -10vh;
+        font-size: 1.5rem;
+        animation: fall linear forwards;
+        z-index: 0;
+        opacity: 0.7;
+        text-shadow: 0 0 5px rgba(255, 105, 180, 0.5);
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh) rotate(360deg);
+        }
+    }
+
+    /* Transitions for screens */
+    .fade-in {
+        animation: fadeIn 1.5s ease-in-out forwards;
+    }
+
+    .fade-out {
+        animation: fadeOut 1s ease-in-out forwards;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes fadeOut {
+        from { opacity: 1; transform: scale(1); }
+        to { opacity: 0; transform: scale(0.95); visibility: hidden; }
+    }
+
+    .glass-panel {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        box-shadow: 0 8px 32px 0 rgba(255, 182, 193, 0.3);
+    }
+
+    .pulse-btn {
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.7); }
+        70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(236, 72, 153, 0); }
+        100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(236, 72, 153, 0); }
+    }
+
+    /* Login Screen Styles */
+    .input-field {
+        width: 100%;
+        padding: 12px 16px;
+        border: 2px solid rgba(236, 72, 153, 0.3);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.9);
+        transition: all 0.3s ease;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .input-field:focus {
+        outline: none;
+        border-color: rgba(236, 72, 153, 0.6);
+        box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.1);
+    }
+
+    .login-btn {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, #ec4899, #db2777);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+    }
+
+    .login-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(236, 72, 153, 0.4);
+    }
+
+    .error-message {
+        background: rgba(239, 68, 68, 0.1);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        color: #dc2626;
+        padding: 10px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        display: none;
+    }
+
+    .error-message.show {
+        display: block;
+        animation: shake 0.5s ease-in-out;
+    }
+
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-10px); }
+        75% { transform: translateX(10px); }
+    }
+
+    .lock-icon {
+        font-size: 3rem;
+        animation: lock-bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes lock-bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    /* Floating flowers */
+    .floating-flower {
+        position: absolute;
+        font-size: 1.5rem;
+        opacity: 0;
+        animation: float-flower 4s ease-in-out infinite;
+    }
+
+    .floating-flower:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+    .floating-flower:nth-child(2) { top: 20%; right: 8%; animation-delay: 1s; }
+    .floating-flower:nth-child(3) { top: 40%; left: 3%; animation-delay: 2s; }
+    .floating-flower:nth-child(4) { top: 60%; right: 5%; animation-delay: 3s; }
+    .floating-flower:nth-child(5) { top: 80%; left: 7%; animation-delay: 1.5s; }
+    .floating-flower:nth-child(6) { top: 70%; right: 10%; animation-delay: 2.5s; }
+
+    #letter-screen .floating-flower {
+        opacity: 0.6;
+    }
+
+    @keyframes float-flower {
+        0%, 100% { 
+            transform: translateY(0) rotate(0deg);
+            opacity: 0.4;
+        }
+        50% { 
+            transform: translateY(-15px) rotate(180deg);
+            opacity: 0.8;
+        }
+    }
+
+    /* Sparkle effects */
+    .sparkle {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background: linear-gradient(45deg, #ffd700, #ffed4e);
+        border-radius: 50%;
+        box-shadow: 0 0 10px #ffd700;
+        animation: sparkle-twinkle 2s ease-in-out infinite;
+    }
+
+    .sparkle:nth-child(1) { top: 15%; left: 10%; animation-delay: 0s; }
+    .sparkle:nth-child(2) { top: 25%; right: 15%; animation-delay: 0.5s; }
+    .sparkle:nth-child(3) { top: 45%; left: 12%; animation-delay: 1s; }
+    .sparkle:nth-child(4) { top: 65%; right: 12%; animation-delay: 1.5s; }
+    .sparkle:nth-child(5) { top: 85%; left: 15%; animation-delay: 0.7s; }
+    .sparkle:nth-child(6) { top: 75%; right: 18%; animation-delay: 1.2s; }
+
+    @keyframes sparkle-twinkle {
+        0%, 100% { 
+            opacity: 0;
+            transform: scale(0) rotate(0deg);
+        }
+        50% { 
+            opacity: 1;
+            transform: scale(1.5) rotate(180deg);
+        }
+    }
+
+    /* Glowing border effect */
+    #letter-screen .glass-panel {
+        position: relative;
+        animation: glow-border 3s ease-in-out infinite;
+    }
+
+    @keyframes glow-border {
+        0%, 100% { 
+            box-shadow: 0 8px 32px 0 rgba(255, 182, 193, 0.3);
+        }
+        50% { 
+            box-shadow: 0 8px 32px 0 rgba(255, 182, 193, 0.6),
+                        0 0 20px rgba(236, 72, 153, 0.4);
+        }
+    }
+
+    /* Corner decorations */
+    .corner-deco {
+        position: absolute;
+        font-size: 2rem;
+        animation: rotate-deco 4s ease-in-out infinite;
+    }
+
+    .corner-deco.top-left { top: 1rem; left: 1rem; }
+    .corner-deco.top-right { top: 1rem; right: 1rem; }
+    .corner-deco.bottom-left { bottom: 1rem; left: 1rem; }
+    .corner-deco.bottom-right { bottom: 1rem; right: 1rem; }
+
+    @keyframes rotate-deco {
+        0%, 100% { transform: rotate(0deg) scale(1); }
+        50% { transform: rotate(15deg) scale(1.2); }
+    }
+
+    /* Text glow */
+    #letter-screen h2 {
+        animation: text-glow 3s ease-in-out infinite;
+    }
+
+    @keyframes text-glow {
+        0%, 100% { 
+            text-shadow: 0 0 10px rgba(236, 72, 153, 0.3);
+        }
+        50% { 
+            text-shadow: 0 0 20px rgba(236, 72, 153, 0.6),
+                        0 0 30px rgba(255, 182, 193, 0.4);
+        }
+    }
+
+    /* Mini hearts */
+    .mini-heart-float {
+        position: absolute;
+        font-size: 0.8rem;
+        opacity: 0.3;
+        animation: mini-heart-anim 5s ease-in-out infinite;
+    }
+
+    .mini-heart-float:nth-child(1) { top: 30%; left: 8%; animation-delay: 0s; }
+    .mini-heart-float:nth-child(2) { top: 50%; right: 10%; animation-delay: 1.5s; }
+    .mini-heart-float:nth-child(3) { top: 70%; left: 10%; animation-delay: 3s; }
+
+    @keyframes mini-heart-anim {
+        0%, 100% { 
+            transform: translateY(0) scale(1);
+            opacity: 0.2;
+        }
+        50% { 
+            transform: translateY(-10px) scale(1.3);
+            opacity: 0.5;
+        }
+    }
+
+    /* Shimmer effect */
+    .pulse-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+        animation: shimmer-btn 3s ease-in-out infinite;
+    }
+
+    @keyframes shimmer-btn {
+        0% { left: -100%; }
+        100% { left: 100%; }
+    }
+
+    .pulse-btn {
+        position: relative;
+        overflow: hidden;
+    }
+</style>
+
+<script>
+    // API Configuration
+    const API_URL = 'http://localhost:3000/api';
+
+    // Handle login
+    const loginForm = document.getElementById('login-form');
+    loginForm?.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        
+        const username = (document.getElementById('username') as HTMLInputElement).value;
+        const password = (document.getElementById('password') as HTMLInputElement).value;
+        const errorMessage = document.getElementById('error-message');
+        const loginBtn = document.querySelector('.login-btn') as HTMLButtonElement;
+        
+        loginBtn.disabled = true;
+        loginBtn.innerHTML = '⏳ Memproses...';
+        
+        try {
+            const response = await fetch(`${API_URL}/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                errorMessage?.classList.remove('show');
+                sessionStorage.setItem('user', JSON.stringify(data.user));
+                
+                const loginScreen = document.getElementById('login-screen');
+                const welcomeScreen = document.getElementById('welcome-screen');
+                
+                loginScreen?.classList.add('fade-out');
+                
+                setTimeout(() => {
+                    loginScreen?.classList.add('hidden');
+                    loginScreen?.classList.remove('fade-out');
+                    welcomeScreen?.classList.remove('hidden');
+                    welcomeScreen?.classList.add('fade-in');
+                }, 800);
+            } else {
+                if (errorMessage) {
+                    errorMessage.textContent = `❌ ${data.message}`;
+                    errorMessage.classList.add('show');
+                }
+                (document.getElementById('password') as HTMLInputElement).value = '';
+                (document.getElementById('username') as HTMLInputElement).focus();
+            }
+        } catch (error) {
+            console.error('Login error:', error);
+            if (errorMessage) {
+                errorMessage.textContent = '❌ Tidak dapat terhubung ke server.';
+                errorMessage.classList.add('show');
+            }
+        } finally {
+            loginBtn.disabled = false;
+            loginBtn.innerHTML = '🔓 Masuk';
+        }
+    });
+
+    // Check if already logged in
+    window.addEventListener('DOMContentLoaded', () => {
+        const user = sessionStorage.getItem('user');
+        if (user) {
+            document.getElementById('login-screen')?.classList.add('hidden');
+            document.getElementById('welcome-screen')?.classList.remove('hidden');
+        }
+    });
+
+    // Floating hearts
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        
+        const emojis = ['❤️', '💖', '✨', '🌸', '💕'];
+        heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = Math.random() * 5 + 5 + 's';
+        heart.style.fontSize = Math.random() * 1.5 + 0.5 + 'rem';
+
+        document.getElementById('hearts-container')?.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 10000);
+    }
+
+    setInterval(createHeart, 400);
+
+    // Open letter
+    document.getElementById('open-letter-btn')?.addEventListener('click', () => {
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const letterScreen = document.getElementById('letter-screen');
+
+        welcomeScreen?.classList.add('fade-out');
+        
+        setTimeout(() => {
+            welcomeScreen?.classList.add('hidden');
+            welcomeScreen?.classList.remove('fade-out');
+            letterScreen?.classList.remove('hidden');
+            letterScreen?.classList.add('fade-in');
+        }, 800);
+    });
+
+    // Close letter
+    document.getElementById('close-letter-btn')?.addEventListener('click', () => {
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const letterScreen = document.getElementById('letter-screen');
+
+        letterScreen?.classList.remove('fade-in');
+        letterScreen?.classList.add('fade-out');
+
+        setTimeout(() => {
+            letterScreen?.classList.add('hidden');
+            letterScreen?.classList.remove('fade-out');
+            welcomeScreen?.classList.remove('hidden');
+            welcomeScreen?.classList.add('fade-in');
+        }, 800);
+    });
+</script>
